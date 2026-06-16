@@ -1,6 +1,6 @@
 import type { EditActionsType } from "../actions/editActions";
 
-export type EditTaskIdType = null | number;
+export type EditTaskIdType = null | (number | string);
 
 const initialValue = {
   editTaskId: null as EditTaskIdType,

@@ -1,6 +1,6 @@
 import type { TaskErrorActionsType } from "../actions/taskErrorActions";
 
-export type ErrorTaskId = null | number;
+export type ErrorTaskId = null | (number | string);
 
 const initialTaskError = {
   errorTaskId: null as ErrorTaskId,

@@ -59,11 +59,11 @@ const Task: React.FC<PropsType> = ({ item }) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       if (editText.trim() !== "") {
-        dispatch(addNewTask({ id: item.id, title: editText }));
+        dispatch(addNewTask({ id: item.id.toString(), title: editText }));
         dispatch(stopEdit());
         dispatch(clearError());
       } else {
-        dispatch(setError(item.id));
+        dispatch(setError(item.id.toString()));
       }
     }
     if (e.key === "Escape") {
@@ -73,11 +73,11 @@ const Task: React.FC<PropsType> = ({ item }) => {
 
   const handleClick = () => {
     if (editText.trim() !== "") {
-      dispatch(addNewTask({ id: item.id, title: editText }));
+      dispatch(addNewTask({ id: item.id.toString(), title: editText }));
       dispatch(stopEdit());
       dispatch(clearError());
     } else {
-      dispatch(setError(item.id));
+      dispatch(setError(item.id.toString()));
     }
   };
 
@@ -105,7 +105,7 @@ const Task: React.FC<PropsType> = ({ item }) => {
             <p className={item.isDone ? "checked" : ""}>{item.title}</p>
             <button
               onClick={() => {
-                dispatch(startEdit(item.id));
+                dispatch(startEdit(item.id.toString()));
               }}
             >
               🖊️
@@ -113,7 +113,9 @@ const Task: React.FC<PropsType> = ({ item }) => {
           </>
         )}
 
-        <button onClick={() => dispatch(deleteTask(item.id))}>❌</button>
+        <button onClick={() => dispatch(deleteTask(item.id.toString()))}>
+          ❌
+        </button>
       </div>
       {showError && (
         <p style={{ color: "red" }}>
